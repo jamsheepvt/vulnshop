@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h4>Your Profile</h4>
+<div class="card p-3" style="max-width:500px;">
+  <form method="post">
+    <label class="form-label">Set avatar from URL</label>
+    <input class="form-control mb-2" name="avatar_url" placeholder="https://example.com/pic.jpg" value="{{ avatar_url or '' }}">
+    <button class="btn btn-primary btn-sm">Fetch & save</button>
+  </form>
+  {% if fetched %}
+    <div class="alert alert-secondary mt-3">
+      <strong>Server fetched this content (first 500 bytes):</strong>
+      <pre class="small">{{ fetched }}</pre>
+    </div>
+  {% endif %}
+  <p class="text-muted small mt-2">The server fetches this URL itself, from inside its own network — try pointing it at an internal address.</p>
+</div>
+{% endblock %}

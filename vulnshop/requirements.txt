@@ -1,0 +1,8 @@
+Flask==3.0.3
+Werkzeug==3.0.3
+
+# --- A06: Vulnerable & Outdated Components (discussion) ---
+# For a deeper A06 exercise, spin up a second venv and pin an old version with
+# a known CVE, e.g. Flask==0.12.2 / Werkzeug==0.14.1 (debug console RCE, CVE-2019-14806
+# family issues) or Jinja2<2.11 (sandbox escape CVEs). Do NOT run those on any
+# shared/public network -- keep them fully offline/local.

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h4>Your Cart</h4>
+<table class="table bg-white">
+  <thead><tr><th>Item</th><th>Price</th></tr></thead>
+  <tbody>
+    {% for i in items %}
+    <tr><td>{{ i['name'] }}</td><td>₹{{ '%.2f'|format(i['price']) }}</td></tr>
+    {% else %}
+    <tr><td colspan="2" class="text-muted">Cart is empty.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><strong>Total: ₹{{ '%.2f'|format(total) }}</strong></p>
+<a href="{{ url_for('checkout') }}" class="btn btn-primary">Checkout</a>
+{% endblock %}

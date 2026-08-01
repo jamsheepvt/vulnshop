@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order['id'] }}{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:600px;">
+  <h4>Order #{{ order['id'] }}</h4>
+  <p><strong>Items:</strong> {{ order['items'] }}</p>
+  <p><strong>Total:</strong> ₹{{ '%.2f'|format(order['total']) }}</p>
+  <p><strong>Address:</strong> {{ order['address'] }}</p>
+  <p><strong>Card number:</strong> {{ order['card_number'] }}</p>
+  <p class="text-muted small">No ownership check is performed on this page — try changing the ID in the URL.</p>
+</div>
+{% endblock %}

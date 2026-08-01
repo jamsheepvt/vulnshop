@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h4>Admin Panel</h4>
+<h5 class="mt-3">Users</h5>
+<table class="table table-sm bg-white">
+  <thead><tr><th>ID</th><th>Username</th><th>Password hash</th><th>Email</th><th>Role</th><th>Card</th></tr></thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u['id'] }}</td><td>{{ u['username'] }}</td><td>{{ u['password'] }}</td>
+      <td>{{ u['email'] }}</td><td>{{ u['role'] }}</td><td>{{ u['card_number'] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h5 class="mt-4">Orders</h5>
+<table class="table table-sm bg-white">
+  <thead><tr><th>ID</th><th>User ID</th><th>Items</th><th>Total</th><th>Address</th><th>Card</th></tr></thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>{{ o['id'] }}</td><td>{{ o['user_id'] }}</td><td>{{ o['items'] }}</td>
+      <td>₹{{ '%.2f'|format(o['total']) }}</td><td>{{ o['address'] }}</td><td>{{ o['card_number'] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
